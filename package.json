@@ -1,0 +1,16 @@
+{
+  "name": "meus-habitus-api",
+  "version": "1.0.0",
+  "description": "API REST para acompanhamento da jornada de 21 dias de hábitos baseada nos 8 remédios naturais",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.1",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "swagger-ui-express": "^5.0.0"
+  }
+}
