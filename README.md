@@ -34,6 +34,14 @@ src/
   server.js
 docs/
   swagger.json
+tests/
+  api/
+    fixtures/          # Dados reutilizáveis e isolados dos cenários
+    helpers/           # Helper de cadastro, login e obtenção do JWT
+    modules/
+      auth/            # Cenários de registro e login
+      journey/         # Cenários da jornada de hábitos
+  performance/         # Reservado para testes de carga, estresse e endurance
 ```
 
 ## Como executar
@@ -50,6 +58,38 @@ docs/
    ```text
    http://localhost:3000/api-docs
    ```
+
+## Testes automatizados de API
+
+Os testes funcionais de API utilizam Mocha, Supertest e Chai. A suíte exercita
+os endpoints diretamente pela instância do Express, portanto não é necessário
+iniciar o servidor para executá-la.
+
+Execute todos os testes na raiz do projeto:
+
+```bash
+npm test
+```
+
+No Windows, caso a política do PowerShell bloqueie o comando `npm`, utilize:
+
+```powershell
+npm.cmd test
+```
+
+Os cenários funcionais estão organizados em `tests/api`, por módulo, e usam
+fixtures para isolar os dados. Antes de cada cenário, a base em memória é
+reiniciada. O helper `tests/api/helpers/auth.helper.js` registra um usuário,
+efetua login em `POST /api/auth/login` e retorna o token JWT para as rotas
+autenticadas.
+
+A pasta `tests/performance` fica reservada para testes de carga, estresse e
+endurance. Esses testes devem ser executados separadamente dos testes
+funcionais, para evitar que a carga altere a previsibilidade da suíte de API.
+
+A suíte cobre os 47 casos documentados em `docsProdutoQA/casosDeTesteAPI.md`,
+incluindo autenticação, validações de token, datas de início, catálogo,
+checklists, atitudes, persistência e cálculo de progresso.
 
 ## Endpoints principais
 

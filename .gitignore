@@ -1,2 +1,12 @@
 node_modules/
 .env
+.env.*
+!.env.example
+docsProdutoQA/
+
+# Artefatos gerados por cobertura, execução de testes e testes de performance.
+coverage/
+test-results/
+reports/
+tests/performance/results/
+*.log

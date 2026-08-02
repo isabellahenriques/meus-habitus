@@ -5,12 +5,18 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node src/server.js"
+    "dev": "node src/server.js",
+    "test": "mocha \"tests/api/**/*.test.js\""
   },
   "dependencies": {
     "bcryptjs": "^2.4.1",
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
     "swagger-ui-express": "^5.0.0"
+  },
+  "devDependencies": {
+    "chai": "^4.5.0",
+    "mocha": "^11.7.6",
+    "supertest": "^7.2.2"
   }
 }
